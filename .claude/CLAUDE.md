@@ -4,23 +4,66 @@ Este arquivo configura o comportamento do Claude Code ao trabalhar neste reposit
 
 ---
 
-<!-- PROJECT-OWNED: Contexto do ambiente de estudo -->
+<!-- PROJECT-OWNED: Contexto do ambiente de estudo — atualize conforme o curso evolui -->
 ## Contexto do Ambiente
 
 > **Este é um ambiente de estudo do curso AIOX.**
+> Agentes: leia esta seção antes de qualquer ação para iniciar corretamente.
 
-- **Aluno:** leandropereira-debug
-- **Repositório pessoal:** `github.com/leandropereira-debug/aiox-core-estudo`
-- **Upstream (framework original):** `github.com/SynkraAI/aiox-core`
-- **Objetivo:** Aprender e praticar o framework AIOX seguindo as aulas do curso
+### Identidade do Projeto
 
-### Diretrizes para os agentes neste ambiente
+| Campo | Valor |
+|-------|-------|
+| **Tipo** | Ambiente de estudo — curso AIOX |
+| **Aluno** | `leandropereira-debug` |
+| **Repo pessoal (origin)** | `github.com/leandropereira-debug/aiox-core-estudo` |
+| **Upstream (framework)** | `github.com/SynkraAI/aiox-core` |
+| **Branch principal** | `main` |
+| **Local do projeto** | `C:\PROJETOS\projeto-estudo\aiox-core` |
+| **Sistema operacional** | Windows 11 — use sempre sintaxe Unix no bash (Claude Code usa bash shell) |
+| **Node.js** | v24.14.0 |
+| **Versão AIOX** | 5.0.3 (brownfield) |
+| **IDEs configuradas** | Claude Code + Codex |
 
-1. Este é um ambiente de **aprendizado** — explicações didáticas são bem-vindas
-2. O aluno está estudando o framework, não contribuindo para ele
-3. Ao detectar erros ou inconsistências, explique o porquê antes de corrigir
-4. Sugestões de boas práticas são encorajadas como parte do aprendizado
-5. Para atualizar o framework: `git subtree pull --prefix=. upstream main --squash`
+### Configuração de Remotes Git
+
+```bash
+git remote -v
+# origin    https://github.com/leandropereira-debug/aiox-core-estudo (push/fetch)
+# upstream  https://github.com/SynkraAI/aiox-core (push/fetch)
+```
+
+**Para receber atualizações do framework:**
+```bash
+git subtree pull --prefix=. upstream main --squash
+```
+
+**Para salvar progresso de estudo:**
+```bash
+git add . && git commit -m "study: descrição" && git push
+```
+
+### Diretrizes para os Agentes
+
+1. **Contexto de aprendizado** — Este projeto serve para estudar o AIOX, não para contribuir com o framework
+2. **Seja didático** — Ao corrigir ou sugerir algo, explique o raciocínio por trás
+3. **Windows/Unix** — O ambiente é Windows mas o shell do Claude Code é bash; use caminhos com `/` e `/c/PROJETOS/...`
+4. **Antes de fazer push** — Apenas `@devops` faz push; outros agentes fazem commit local e delegam
+5. **Não modifique L1/L2** — Camadas do framework são protegidas por deny rules em `.claude/settings.json`
+6. **Health check rápido** — Use `*health-check` para verificar o estado do ambiente a qualquer momento
+7. **CLAUDE.md** — Se deletado acidentalmente: `git restore .claude/CLAUDE.md` ou `npx aiox-core doctor --fix`
+
+### Estado Inicial do Ambiente (2026-03-31)
+
+| Check | Status |
+|-------|--------|
+| CLAUDE.md | PASS |
+| settings-json (80 deny rules) | PASS |
+| agent-memory (10/10) | PASS |
+| git-hooks (pre-commit + pre-push) | PASS |
+| entity-registry (~17803 entities) | PASS |
+| ide-sync | WARN — benigno, não bloqueia |
+| hooks-claude-count | WARN — benigno, não bloqueia |
 
 ---
 
